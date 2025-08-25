@@ -9,3 +9,5 @@ una vez conseguida solo tienes que implementarla y listo
 Esta app fue modificada para que detectara los iconos que da la pagina y se implementa un pequeño diccionario para los puntos cardinales
 
 Saludos :)
+
+[https://meteoro-climax-romn.vercel.app/](url)
