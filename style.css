@@ -1,0 +1,369 @@
+/* Importar una fuente para un mejor diseño tipográfico */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+/* --- Variables y Estilos Globales --- */
+:root {
+    --primary-color: #3498db;
+    --secondary-color: #2ecc71;
+    --background-color: #f0f4f8;
+    --card-background: #ffffff;
+    --text-color: #333;
+    --text-light: #777;
+    --shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    --border-radius: 12px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #6dd5ed, #2193b0);
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 2rem;
+}
+
+/* --- Animación de Entrada --- */
+@keyframes slideDown {
+    from {
+        transform: translateY(-80px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* --- Contenedor del Título y Formulario --- */
+.container-title {
+    text-align: center;
+    max-width: 600px;
+    width: 100%;
+    animation: slideDown 0.8s ease-out forwards;
+}
+
+.title h1 {
+    font-size: 3rem;
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.title span {
+    font-weight: 300;
+}
+
+/* --- Formulario de Búsqueda --- */
+.formulario {
+    margin-top: 1.5rem;
+    display: flex;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 1rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+}
+
+.search-container {
+    position: relative;
+    flex-grow: 1;
+}
+
+.search-container .fa-magnifying-glass {
+    position: absolute;
+    top: 50%;
+    left: 15px;
+    transform: translateY(-50%);
+    color: var(--text-light);
+}
+
+#texto {
+    width: 100%;
+    padding: 15px 15px 15px 45px;
+    /* Espacio para el icono */
+    border: none;
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+    outline: none;
+    transition: box-shadow 0.3s ease;
+}
+
+#texto:focus {
+    box-shadow: 0 0 0 3px var(--primary-color);
+}
+
+.boton-form {
+    padding: 15px 25px;
+    border: none;
+    border-radius: var(--border-radius);
+    background-color: var(--primary-color);
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.boton-form:hover {
+    background-color: #2980b9;
+    transform: translateY(-2px);
+}
+
+
+/* --- Contenedor de Resultados (Modal) --- */
+#resultado {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    padding: 20px;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+/* Cuando el resultado no está vacío, se muestra */
+#resultado:not(:empty) {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Animación para el contenido del modal */
+@keyframes modalFadeIn {
+    from {
+        transform: translateY(-100px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.container-weather {
+    background: var(--background-color);
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    width: 100%;
+    max-width: 900px;
+    max-height: 90vh;
+    overflow-y: auto;
+    animation: modalFadeIn 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+    position: relative;
+}
+
+/* --- Contenido del Clima --- */
+.container-city {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 2rem;
+    margin-bottom: 2rem;
+}
+
+.container-info-city {
+    flex: 1;
+    min-width: 250px;
+}
+
+.city {
+    font-size: 2.5rem;
+    font-weight: 700;
+    text-transform: capitalize;
+}
+
+.country {
+    font-size: 1.2rem;
+    color: var(--text-light);
+}
+
+/* Tarjeta del día actual */
+.tod {
+    flex: 2;
+    min-width: 300px;
+}
+
+.card-today {
+    background: var(--card-background);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    padding: 1.5rem;
+}
+
+.weather-card-today {
+    display: flex;
+    justify-content: space-between;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.day-today {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+.image-icon {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.weather-icon-today {
+    width: 100px;
+    height: 100px;
+}
+
+.temp-container span {
+    font-size: 2.5rem;
+    font-weight: 700;
+}
+
+.speed {
+    display: flex;
+    gap: 1rem;
+    color: var(--text-light);
+    margin-top: 0.5rem;
+}
+
+.speed i {
+    color: var(--primary-color);
+}
+
+.temperature-container-today {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    font-size: 1rem;
+}
+
+.temperature-container-today span i {
+    margin-right: 8px;
+    width: 20px;
+    color: var(--secondary-color);
+}
+
+.precipitacion-cont {
+    margin-top: 0.5rem;
+}
+
+.precipitacion-cont i {
+    color: #3498db;
+}
+
+/* --- Pronóstico Semanal --- */
+.container-card {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    gap: 1rem;
+}
+
+.card {
+    background: var(--card-background);
+    padding: 1rem;
+    border-radius: var(--border-radius);
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: var(--shadow);
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.weather-icon {
+    width: 60px;
+    height: 60px;
+}
+
+.icon span {
+    font-size: 1.2rem;
+    font-weight: 600;
+    display: block;
+    margin-top: 0.5rem;
+}
+
+.day {
+    margin-top: 0.5rem;
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+/* Estilos para el modal real (no utilizado por el script principal pero estilizado por si acaso) */
+.modal.hidden {
+    display: none;
+}
+
+/* --- Responsividad --- */
+@media (max-width: 768px) {
+    .title h1 {
+        font-size: 2.5rem;
+    }
+
+    .formulario {
+        flex-direction: column;
+    }
+
+    .container-city {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 1rem;
+    }
+
+    .container-weather {
+        padding: 1.5rem;
+    }
+
+    .city {
+        font-size: 2rem;
+    }
+
+    .weather-card-today {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+}
+
+.close-button {
+    position: absolute;
+    top: 15px;
+    right: 25px;
+    font-size: 2.5rem;
+    /* Aumenta el tamaño para que sea fácil de clickear */
+    color: #888;
+    cursor: pointer;
+    line-height: 1;
+    /* Asegura que no tenga espacio extra */
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.close-button:hover {
+    color: #333;
+    /* Oscurece el color al pasar el ratón */
+    transform: scale(1.1);
+    /* Agranda ligeramente el botón */
+}

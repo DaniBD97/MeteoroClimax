@@ -265,6 +265,7 @@ formulario.onsubmit = async function (e) {
         const newDate = FormatFecha(data.weather.daily.data[0].day)
         return resultado.innerHTML = `
         <article class="container-weather">
+         <span class="close-button" id="close-button">&times;</span>
             <section class="container-city">
                 <section class="container-info-city">
                         <div>
@@ -380,7 +381,13 @@ function swapTodayCard(index) {
 
 
 
-
+resultado.addEventListener('click', function(e) {
+    // Si el elemento clickeado es el botón de cierre
+    if (e.target && e.target.id === 'close-button') {
+        // Cierra el modal vaciando su contenido
+        resultado.innerHTML = '';
+    }
+});
 
 
 
