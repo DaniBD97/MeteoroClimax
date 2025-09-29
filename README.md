@@ -10,4 +10,4 @@ Esta app fue modificada para que detectara los iconos que da la pagina y se impl
 
 Saludos :)
 
-[https://meteoro-climax-romn.vercel.app/](url)
+[[https://meteoro-climax-romn.vercel.app/](https://meteoro-climax.vercel.app/)](url)
